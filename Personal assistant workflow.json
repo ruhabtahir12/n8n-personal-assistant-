@@ -1,0 +1,742 @@
+{
+  "name": "Personal assistant workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Your-webhook-path
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "28fdbb30-db96-4982-8400-82ce7e9d591c",
+      "name": "Webhook",
+      "webhookId": "39fc9d2b-3ffb-4058-ab6e-4d46a9bf30e0"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "maxIterations": 3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6b4dd14f-19d4-4ddc-bbd2-90eae13e0cb8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "abcdef",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        128,
+        192
+      ],
+      "id": "bce006bc-801a-4e1a-b7c7-2c6e9507c58e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        592,
+        48
+      ],
+      "id": "fa164f61-9bf7-41ad-8e43-2b3727c92a8b",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        336
+      ],
+      "id": "a886308d-ee93-4aa0-86ca-cb9798b3980c",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "folderId": "default",
+        "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        592,
+        624
+      ],
+      "id": "2ed1b205-156d-48db-8516-3c645198611d",
+      "name": "Create note",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "MIb2f3QZMUyvY0v2",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/1ig9B3xcf3K2UCe__F2Q3dhCg9nTff6KC2IeY6_mIoow/edit?tab=t.0",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('actionFields0_Old_Text', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        736,
+        624
+      ],
+      "id": "b403f95e-cf15-4d5e-89c8-43e8f5a8c4ed",
+      "name": "Update notes",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "MIb2f3QZMUyvY0v2",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "https://docs.google.com/document/d/1ig9B3xcf3K2UCe__F2Q3dhCg9nTff6KC2IeY6_mIoow/edit?tab=t.0",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        880,
+        624
+      ],
+      "id": "69cbd039-e2b6-4582-971a-b0c58a2d6b17",
+      "name": "Get notes ",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "MIb2f3QZMUyvY0v2",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "Your-sheet-id"
+          "mode": "list",
+          "cachedResultName": "finance tracking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AWJ1hVDuC3ZBD28826_9cENyzrZU1SsjFpxBQzVFt68/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AWJ1hVDuC3ZBD28826_9cENyzrZU1SsjFpxBQzVFt68/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+            "Type": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Type', ``, 'string') }}",
+            "Category": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Category', ``, 'string') }}",
+            "Amount": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Amount', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        320
+      ],
+      "id": "0f28bd64-f866-45ba-a703-c031fde2b90f",
+      "name": "Add_expenses",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IJt85tX7yinhpgh5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1AWJ1hVDuC3ZBD28826_9cENyzrZU1SsjFpxBQzVFt68",
+          "mode": "list",
+          "cachedResultName": "finance tracking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AWJ1hVDuC3ZBD28826_9cENyzrZU1SsjFpxBQzVFt68/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AWJ1hVDuC3ZBD28826_9cENyzrZU1SsjFpxBQzVFt68/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        320
+      ],
+      "id": "63624afb-52fa-440d-9cf2-caa9ac2a148a",
+      "name": "Get expenses",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IJt85tX7yinhpgh5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "youremailgmail.com",
+          "__regex": "(^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "useDefaultReminders": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Use_Default_Reminders', ``, 'boolean') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        528,
+        272
+      ],
+      "id": "424df3b5-2370-4c8c-ad24-22e1401d6274",
+      "name": "Create_calendar_events",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "aTbcNGw3FsdOdhsv",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ruhabtahir31202@gmail.com",
+          "__regex": "(^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        656,
+        240
+      ],
+      "id": "12b315f8-00c7-421d-b4c3-6bc860224f28",
+      "name": "Get_single_calendar_event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "qUE98hq09MMOZyF4",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ruhabtahir31202@gmail.com",
+          "__regex": "(^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)"
+        },
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        272
+      ],
+      "id": "b277424a-776e-4f4e-b11d-3260fb92f650",
+      "name": "Get_many_calendar_events",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "aTbcNGw3FsdOdhsv",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -112,
+        464
+      ],
+      "id": "03d2c74a-0b70-41e8-9a5d-313ec53d8ba4",
+      "name": "Get_single_message",
+      "webhookId": "df067c65-2301-49f4-a72c-accfc5f8e3df",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dSBU2SyR4HEfcjFJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 3,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        464
+      ],
+      "id": "785905ef-0e30-430f-be41-89c6de9e951a",
+      "name": "Get_many_messages",
+      "webhookId": "df067c65-2301-49f4-a72c-accfc5f8e3df",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dSBU2SyR4HEfcjFJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        464
+      ],
+      "id": "bc452d20-dcce-4ec0-8dd7-64d4867b4899",
+      "name": "Send_message",
+      "webhookId": "df067c65-2301-49f4-a72c-accfc5f8e3df",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dSBU2SyR4HEfcjFJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Notes Tools",
+        "width": 512,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        496,
+        608
+      ],
+      "typeVersion": 1,
+      "id": "b9c497fd-8873-4a28-901a-6973a273ddbd",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Expenses Tools",
+        "height": 176,
+        "width": 512,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        960,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "41985395-4a33-470e-a83a-189cd0607cba",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Gmail Tools",
+        "height": 224,
+        "width": 512,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -176,
+        400
+      ],
+      "typeVersion": 1,
+      "id": "9dffd421-4835-40ae-a989-d7956f635fd2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Goggle Search",
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        208
+      ],
+      "typeVersion": 1,
+      "id": "fc737c44-83e3-49d1-b680-cf33a1195410",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Calendar Tools",
+        "height": 192,
+        "width": 432
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        496,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "aae800c2-6f03-401d-b516-8fde2d105202",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search_Query__q_', ``, 'string') }}",
+        "location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Location__location_', ``, 'string') }}",
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-serpapi.serpApiTool",
+      "typeVersion": 1,
+      "position": [
+        336,
+        240
+      ],
+      "id": "36a9b6a8-f885-4af4-b327-5851abf3ce0d",
+      "name": "Goggle Search",
+      "credentials": {
+        "serpApi": {
+          "id": "pD1ymyfU5KvueTyq",
+          "name": "SerpApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {
+          "maxOutputTokens": 4096
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -32,
+        192
+      ],
+      "id": "4a5b0f5e-85f0-41ee-bd82-5b8c961883ab",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "t2qmlLzFwnHdWRpd",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create note": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update notes": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get notes ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add_expenses": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get expenses": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create_calendar_events": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_single_calendar_event": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_many_calendar_events": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_single_message": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_many_messages": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send_message": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Goggle Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7e059044-28f1-4629-b821-41ad0c53891c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a56ac1cc6a6b6a08a7a4cf25b62c56e47b790502d5c69e46465995d5b073b2bb"
+  },
+  "nodeGroups": [],
+  "id": "aGZMSztukyPR78Mj",
+  "tags": []
+}
